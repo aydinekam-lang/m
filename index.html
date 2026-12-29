@@ -8,6 +8,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mola">
 <meta name="theme-color" content="#0a1115">
+<link rel="apple-touch-icon" href="ikon.png">
+<link rel="icon" type="image/png" href="ikon.png">
 <style>
 html,body{height:100%;margin:0}
 body{background:#0a1115;color:#eef3f5;font:20px/1.4 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:flex;align-items:center;justify-content:center}
@@ -46,6 +48,7 @@ p{min-height:28px;margin:14px 0 0;color:#ffb38a}
   }
   // Sayfa tam yüklenmeden document.open eski içeriği silmez; önce yüklenmesini bekle.
   function goster(h) {
+    h = h.replace('<head>', '<head><link rel="apple-touch-icon" href="ikon.png"><link rel="icon" type="image/png" href="ikon.png">');
     function y() { setTimeout(function () { document.open(); document.write(h); document.close(); }, 0); }
     if (document.readyState === 'complete') y(); else window.addEventListener('load', y);
   }
